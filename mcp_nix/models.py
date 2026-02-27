@@ -2,14 +2,17 @@
 """Pydantic models for search.nixos.org results."""
 
 from dataclasses import dataclass
+from typing import TypeVar, Generic
 
 from pydantic import BaseModel, Field, field_validator
 
 from .utils import html_to_text
 
+T = TypeVar('T')
+
 
 @dataclass
-class SearchResult[T]:
+class SearchResult(Generic[T]):
     """Search result with items and total count."""
 
     items: list[T]

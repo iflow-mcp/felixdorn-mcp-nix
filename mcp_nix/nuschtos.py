@@ -5,7 +5,12 @@ from dataclasses import dataclass, field
 
 from pydantic import BaseModel, Field, field_validator
 
-import pyixx
+try:
+    import pyixx
+    HAS_PYIXX = True
+except ImportError:
+    HAS_PYIXX = False
+    pyixx = None
 
 from .cache import get_cache
 from .models import SearchResult, _lines
@@ -170,6 +175,9 @@ def _get_index_bytes(instance: str) -> bytes:
 
 def _get_index(instance: str) -> IndexData:
     """Get index for an instance, using cache if available."""
+    if not HAS_PYIXX:
+        raise APIError("pyixx is not installed. Please install the package with: pip install iflow-mcp_felixdorn-mcp-nix[full]")
+
     # Check in-memory cache (pyixx.Index can't be serialized)
     if instance in _index_cache:
         return _index_cache[instance]

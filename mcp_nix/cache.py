@@ -3,7 +3,7 @@
 import json
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, TypeVar
 
 import diskcache
 import requests
@@ -15,6 +15,10 @@ if TYPE_CHECKING:
 
 DEFAULT_EXPIRE = 60 * 60  # 1 hour
 DEFAULT_TIMEOUT = 5  # Aggressive timeout - most APIs respond quickly
+
+# Type variables for generic methods
+T = TypeVar('T')
+R = TypeVar('R')
 
 
 class APIError(Exception):
@@ -55,7 +59,7 @@ class CachedResponse:
 class Cache(diskcache.Cache):
     """Extended diskcache.Cache with helper methods."""
 
-    def get_or_set[T, R](
+    def get_or_set(
         self,
         key: str,
         factory: Callable[[], T],
@@ -85,7 +89,7 @@ class Cache(diskcache.Cache):
         # Should never reach here, but satisfy type checker
         raise RuntimeError("Unreachable")  # pragma: no cover
 
-    def request[R](
+    def request(
         self,
         url: str,
         callback: Callable[[CachedResponse], R],

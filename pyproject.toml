@@ -1,10 +1,10 @@
 [project]
-name = "mcp-nix"
+name = "iflow-mcp_felixdorn-mcp-nix"
 version = "0.4.0"
 description = "MCP server for Nixpkgs, NixOS and Home Manager"
 readme = "README.md"
 license = "GPL-3.0-or-later"
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 authors = [
     { name = "Félix Dorn", email = "dorn@xfe.li" }
 ]
@@ -22,7 +22,7 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",
     "Intended Audience :: Developers",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.11",
     "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
     "Operating System :: OS Independent",
 ]
@@ -33,10 +33,12 @@ dependencies = [
     "diskcache>=5.6.0",
     "pyyaml>=6.0.0",
     "lunr>=0.7.0",
-    "pyixx",
     "beautifulsoup4>=4.12.0",
     "wasmtime>=23.0.0",
 ]
+
+[project.optional-dependencies]
+full = ["pyixx"]
 
 [tool.uv.sources]
 pyixx = { workspace = true }
@@ -50,7 +52,7 @@ Repository = "https://github.com/felixdorn/mcp-nix"
 Issues = "https://github.com/felixdorn/mcp-nix/issues"
 
 [project.scripts]
-mcp-nix = "mcp_nix:main"
+iflow-mcp_felixdorn-mcp-nix = "mcp_nix:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["mcp_nix"]
@@ -69,7 +71,7 @@ dev = [
 ]
 
 [tool.ruff]
-target-version = "py313"
+target-version = "py311"
 line-length = 120
 
 [tool.ruff.lint]

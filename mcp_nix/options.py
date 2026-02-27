@@ -162,17 +162,26 @@ class NuschtosClient:
     """Client wrapping nuschtos.py NuschtosSearch."""
 
     def __init__(self):
-        from .nuschtos import NuschtosSearch
-
-        self._search = NuschtosSearch
+        try:
+            from .nuschtos import NuschtosSearch
+            self._search = NuschtosSearch
+        except ImportError:
+            # pyixx not available
+            self._search = None
 
     def search_options(self, query: str, limit: int, project: str):
+        if self._search is None:
+            raise APIError("pyixx is not installed. Please install the package with: pip install iflow-mcp_felixdorn-mcp-nix[full]")
         return self._search.search_options(query, limit, project)
 
     def get_option(self, name: str, project: str):
+        if self._search is None:
+            raise APIError("pyixx is not installed. Please install the package with: pip install iflow-mcp_felixdorn-mcp-nix[full]")
         return self._search.get_option(name, project)
 
     def get_option_children(self, prefix: str, project: str):
+        if self._search is None:
+            raise APIError("pyixx is not installed. Please install the package with: pip install iflow-mcp_felixdorn-mcp-nix[full]")
         return self._search.get_option_children(prefix, project)
 
 

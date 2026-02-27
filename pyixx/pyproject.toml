@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Python bindings for libixx - NüschtOS search index"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 authors = [
     { name = "Félix Dorn", email = "dorn@xfe.li" }
 ]
@@ -17,7 +17,7 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Programming Language :: Rust",
     "Programming Language :: Python :: Implementation :: CPython",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.11",
     "License :: OSI Approved :: MIT License",
     "License :: OSI Approved :: Apache Software License",
 ]
